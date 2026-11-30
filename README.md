@@ -1,3 +1,5 @@
+<img src="lumbro-banner2.png" alt="Lumbro app icon" width="100%" />
+
 # LumbroStore
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
