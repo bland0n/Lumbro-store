@@ -1,0 +1,47 @@
+<div class="text-white bg-black min-h-screen pb-16">
+  <!-- Cabecera del Catálogo -->
+  <header class="pt-20 px-4 pb-8 text-center border-b border-gray-800 bg-gradient-to-t from-indigo-600 to-violet-500">
+    <div class="max-w-4xl mx-auto">
+      <span class="text-yellow-400 tracking-widest text-xs font-semibold uppercase">CURADURÍA LITERARIA</span>
+      <h1 class="text-3xl font-bold font-mono mt-2 mb-3">Catálogo General</h1>
+      <p class="text-gray-400 text-sm sm:text-base">Explora nuestra selección completa de obras pensadas para despertar mentes.</p>
+    </div>
+  </header>
+
+  <!-- Contenido principal con Filtros y Grid -->
+  <main class="mx-auto px-10 py-5">
+    
+    <!-- Barra de Filtros por Categoría -->
+    <div class="flex flex-wrap gap-5 justify-center mb-10">
+      @for (cat of categorias; track cat) {
+        <button 
+          (click)="filtrarPorCategoria(cat)"
+          [class]="categoriaseleccionada === cat 
+            ? 'bg-white text-black font-semibold px-4 py-2 text-sm transition-all shadow-md' 
+            : 'text-white hover:font-bold hover:px-9 font-medium px-4 py-2 text-sm transition-all border border-gray-700'">
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    <!-- Grid de Libros del Catálogo -->
+    @if (Libros.length > 0) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-5 ">
+        @for (libro of Libros; track libro.id) {
+          <app-libro-card [libro]="libro"></app-libro-card>
+        }
+      </div>
+
+    } @else {
+      <div class="text-center py-16">
+        <p class="text-gray-400 text-lg">No se encontraron libros en esta categoría.</p>
+      </div>
+    }
+
+    <!-- Botón de regreso al Inicio -->
+    <div class="text-center mt-12">
+      <a routerLink="/" class="text-yellow-400 hover:underline text-sm font-medium">← Volver a la página principal</a>
+    </div>
+
+  </main>
+</div>

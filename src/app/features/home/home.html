@@ -1,0 +1,24 @@
+<div class="text-white min-h-screen">
+
+  <header class="pt-25 px-4 pb-5 bg-gradient-to-t from-indigo-600 to-violet-500 border-b border-gray-800">
+    <div class="flex">
+        <a routerLink="/catalogo" class="transition-all duration-300 hover:italic inline-block bg-black text-white max-h-30 max-w-40 px-6 py-3 font-bold text-xl uppercase rotate-90 box-border size-40 border-l-3 border-t-3"> Explorar catálogo </a>
+        <div class="mx-auto">
+            <span><img class="md:h-11 h-6 w-auto" src="lumbro.svg" alt="lumbr logo"></span> 
+            <h1 class="pt-3 border-t border-yellow-400 text-lg md:text-3xl font-light mt-3 mb-3">Libros que iluminan tu mente...</h1>
+            <p class="text-white/70  mb-8 font-mono text-xs md:text-base">Una colección literaria pensada para mentes curiosas.</p>
+        </div>
+    </div>
+  </header>
+
+  <section class="max-screen mx-auto px-0 py-12">
+    <h2 class="px-5 md:px-60 text-2xl font-bold mb-2">Novedades de la Semana</h2>
+    <p class="px-5 md:px-60 text-gray-400 mb-8">Selección especial de obras imperdibles.</p>
+
+    <div class="flex overflow-x-auto snap-x snap-mandatory px-5 sm:px-10 gap-6 pb-4 scrollbar-none ">
+      @for (libro of librosDestacados; track libro.id) {
+        <app-libro-card [libro]="libro"></app-libro-card>
+      }
+    </div>
+  </section>
+</div>
