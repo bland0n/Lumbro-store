@@ -85,6 +85,18 @@ export class LibroService {
       estado: 'ultimos'
     },
 
+        {
+      id: 7,
+      titulo: 'El mesías de Dune (Dune Messiah)',
+      autor: 'STANISLAW LEM ',
+      precio: 20,
+      imagen: 'https://www.internacionallibrosyregalos.com/media/catalog/product/9/7/9788415130093_1.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=&width=&canvas=:',
+      categoria: 'Ciencia Ficción',
+      sinopsis: 'El mesías de Dune (Dune Messiah, 1969) es la segunda novela de ciencia ficción de la saga Dune escrita por Frank Herbert, situada doce años después de los eventos de Dune. En ella, Paul Atreides Muad Dib gobierna como emperador y figura religiosa mientras enfrenta las consecuencias de su victoria y una conspiración de las grandes facciones del imperio',
+      feature: '',
+      estado: 'ultimos'
+    },
+
   ];
 
   getLibros(): Libro[] {
